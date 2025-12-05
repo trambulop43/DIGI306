@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 1: Orientation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #18181b; color: #e2e8f0; }
+        .glass-panel { 
+            background: rgba(39, 39, 42, 0.6); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(82, 82, 91, 0.3); 
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #fb923c, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Radio Button Styling */
+        input[type="radio"]:checked + label {
+            border-color: #f97316;
+            background-color: rgba(249, 115, 22, 0.1);
+            color: #fb923c;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-900 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="border-b border-zinc-800 p-4 sticky top-0 bg-[#18181b]/95 backdrop-blur z-50">
+        <div class="max-w-5xl mx-auto flex items-center text-sm gap-2">
+            <a href="{{ url_for('home') }}" class="text-zinc-400 hover:text-white transition-colors"><i class="fas fa-home"></i> Syllabus</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-orange-500 font-bold bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20">Week 1</span>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-6 md:p-10 space-y-16">
+        
+        <!-- Hero: Introduction -->
+        <header class="text-center space-y-6">
+            <div class="inline-block p-4 rounded-full bg-zinc-800 text-orange-500 border border-zinc-700 shadow-lg shadow-orange-900/20">
+                <i class="fas fa-flag-checkered text-3xl"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white tracking-tight">Course <span class="gradient-text">Orientation</span></h1>
+            
+            <div class="max-w-3xl mx-auto text-lg md:text-xl text-zinc-400 leading-relaxed space-y-4">
+                <p>
+                    Welcome to <strong>DIGI306: Advanced 3D Animation and Scripting</strong>. 
+                </p>
+                <p>
+                    In this course, we bridge the gap between <strong>Art and Code</strong>. You will move beyond manual keyframing to become a Technical Artist, mastering <strong>Python in Blender</strong> to automate pipelines, generate procedural assets, and control complex simulation data.
+                </p>
+            </div>
+        </header>
+
+        <!-- Syllabus Exploration (Timeline) -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-8 w-1 bg-blue-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-white">Course Journey</h2>
+            </div>
+            
+            <div class="glass-panel rounded-xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 via-blue-500 to-purple-500"></div>
+                <p class="text-zinc-400 mb-6">Here is an overview of the topics we will explore over the next 18 weeks:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {% for item in syllabus %}
+                    <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-zinc-800/50 transition-colors border border-transparent hover:border-zinc-700/50">
+                        <div class="mt-1 text-zinc-500">
+                            <i class="fas fa-{{ item.icon }}"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-zinc-200">{{ item.week }}</h4>
+                            <p class="text-xs text-zinc-500">{{ item.title }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Grading System -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-8 w-1 bg-orange-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-white">Grading System</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Lecture Grade (70%) -->
+                <div class="glass-panel rounded-xl p-6 md:p-8 border-t-4 border-orange-500 hover:shadow-lg hover:shadow-orange-900/10 transition-all">
+                    <div class="flex justify-between items-center mb-6 border-b border-zinc-700 pb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Lecture</h3>
+                            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Theory & Exams</p>
+                        </div>
+                        <div class="text-4xl font-bold text-orange-500">70%</div>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="group">
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span class="text-zinc-300">Major Exams</span>
+                                <span class="text-orange-400 font-bold">40%</span>
+                            </div>
+                            <div class="w-full bg-zinc-700/50 rounded-full h-2">
+                                <div class="bg-orange-500 h-2 rounded-full shadow-[0_0_10px_rgba(249,115,22,0.5)]" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="group">
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span class="text-zinc-300">Quizzes</span>
+                                <span class="text-orange-400 font-bold">20%</span>
+                            </div>
+                            <div class="w-full bg-zinc-700/50 rounded-full h-2">
+                                <div class="bg-orange-500/80 h-2 rounded-full" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="group">
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span class="text-zinc-300">Class Activity</span>
+                                <span class="text-orange-400 font-bold">20%</span>
+                            </div>
+                            <div class="w-full bg-zinc-700/50 rounded-full h-2">
+                                <div class="bg-orange-500/60 h-2 rounded-full" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-1/2">
+                                <div class="flex justify-between text-sm font-medium mb-1">
+                                    <span class="text-zinc-300">Participation</span>
+                                    <span class="text-orange-400 font-bold">10%</span>
+                                </div>
+                                <div class="w-full bg-zinc-700/50 rounded-full h-1.5">
+                                    <div class="bg-orange-500/40 h-1.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <div class="flex justify-between text-sm font-medium mb-1">
+                                    <span class="text-zinc-300">Attendance</span>
+                                    <span class="text-orange-400 font-bold">10%</span>
+                                </div>
+                                <div class="w-full bg-zinc-700/50 rounded-full h-1.5">
+                                    <div class="bg-orange-500/40 h-1.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lab Grade (30%) -->
+                <div class="glass-panel rounded-xl p-6 md:p-8 border-t-4 border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/10 transition-all">
+                    <div class="flex justify-between items-center mb-6 border-b border-zinc-700 pb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Laboratory</h3>
+                            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Hands-on Output</p>
+                        </div>
+                        <div class="text-4xl font-bold text-emerald-500">30%</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="group">
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span class="text-zinc-300 flex items-center gap-2"><i class="fas fa-flask text-emerald-500"></i> Lab Activity / Output</span>
+                                <span class="text-emerald-400 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-zinc-700/50 rounded-full h-4">
+                                <div class="bg-emerald-500 h-4 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)] relative">
+                                    <span class="absolute right-2 top-0 text-[9px] font-bold text-zinc-900 leading-4">CRITICAL</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-2 italic">Coding exercises, machine problems, and final project assets.</p>
+                        </div>
+                        <div class="group">
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span class="text-zinc-300 flex items-center gap-2"><i class="fas fa-clock text-emerald-500"></i> Attendance</span>
+                                <span class="text-emerald-400 font-bold">20%</span>
+                            </div>
+                            <div class="w-full bg-zinc-700/50 rounded-full h-2">
+                                <div class="bg-emerald-500/50 h-2 rounded-full" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagnostic Assessment (Pre-Test) -->
+        <section id="pre-test-section">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-1 bg-purple-500 rounded-full"></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Diagnostic Pre-Test</h2>
+                        <p class="text-zinc-400 text-sm">Assess your current knowledge. (1-20)</p>
+                    </div>
+                </div>
+                <button onclick="toggleQuiz()" id="start-btn" class="bg-purple-600 hover:bg-purple-500 text-white px-6 py-2 rounded-full font-bold transition-all shadow-lg shadow-purple-900/20">
+                    <i class="fas fa-play mr-2"></i> Start Quiz
+                </button>
+            </div>
+
+            <!-- Quiz Container (Hidden by default) -->
+            <div id="quiz-container" class="hidden glass-panel rounded-xl p-8 border border-zinc-700/50">
+                <form id="quiz-form" class="space-y-8">
+                    <!-- Questions will be injected here by JS -->
+                    <div id="questions-list" class="space-y-8"></div>
+                    
+                    <!-- Removed Submit Button -->
+                </form>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer -->
+        <div class="flex justify-end pt-8 border-t border-zinc-800">
+            {% if next_id %}
+            <a href="{{ url_for('week_detail', week_id=next_id) }}" class="flex items-center gap-4 group">
+                <div class="text-right">
+                    <div class="text-xs uppercase text-zinc-500 tracking-wider">Next Module</div>
+                    <div class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Python Fundamentals</div>
+                </div>
+                <div class="h-14 w-14 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-lg border border-zinc-700 group-hover:border-blue-500">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <!-- Quiz Logic -->
+    <script>
+        const questions = [
+            { q: "1. Which coordinate axis typically points 'Up' in Blender?", options: ["X-axis", "Y-axis", "Z-axis", "W-axis"], ans: 2 },
+            { q: "2. What implies the process of converting a 3D scene into a 2D image?", options: ["Modeling", "Rigging", "Rendering", "Compositing"], ans: 2 },
+            { q: "3. Which Python keyword is used to define a function?", options: ["func", "def", "class", "void"], ans: 1 },
+            { q: "4. What is a 'Vertex' in 3D modeling?", options: ["A point in 3D space", "A line connecting points", "A flat surface", "A texture file"], ans: 0 },
+            { q: "5. What does the 'G' key shortcut usually do in Blender?", options: ["Group", "Generate", "Grab (Move)", "Grid"], ans: 2 },
+            { q: "6. Which data structure in Python is immutable?", options: ["List", "Dictionary", "Tuple", "Set"], ans: 2 },
+            { q: "7. What does 'GUI' stand for?", options: ["General User Instruction", "Graphical User Interface", "Global Unit Index", "Geometry User Input"], ans: 1 },
+            { q: "8. In animation, what is 'Interpolation'?", options: ["Creating keyframes manually", "Calculating frames between keyframes", "Rendering the final video", "Adding sound effects"], ans: 1 },
+            { q: "9. What is the standard module to access Blender's API?", options: ["blender_api", "bpy", "bge", "os"], ans: 1 },
+            { q: "10. What is 'Rigging'?", options: ["Creating the 3D model", "Applying textures", "Building a skeleton for deformation", "Setting up lights"], ans: 2 },
+            { q: "11. Which file extension is native to Blender?", options: [".fbx", ".obj", ".blend", ".py"], ans: 2 },
+            { q: "12. What implies 'Weight Painting'?", options: ["Coloring the texture", "Assigning vertex influence to bones", "Calculating physics mass", "Drawing concept art"], ans: 1 },
+            { q: "13. In Python, which symbol starts a comment?", options: ["//", "/*", "#", "<!--"], ans: 2 },
+            { q: "14. What is a 'Float' data type?", options: ["Text", "Whole number", "Decimal number", "True/False value"], ans: 2 },
+            { q: "15. What does 'FPS' stand for?", options: ["First Person Shooter", "Frames Per Second", "Final Pixel Shader", "File Processing System"], ans: 1 },
+            { q: "16. Which loop is best for iterating over a list of items?", options: ["while loop", "do-while loop", "for loop", "if loop"], ans: 2 },
+            { q: "17. What is an 'N-gon'?", options: ["A polygon with 3 sides", "A polygon with 4 sides", "A polygon with more than 4 sides", "A missing face"], ans: 2 },
+            { q: "18. What is 'Inverse Kinematics' (IK)?", options: ["Calculating parent motion from children", "Calculating child motion from parent", "Deleting animation keys", "Reversing time"], ans: 0 },
+            { q: "19. Which Python function outputs text to the console?", options: ["echo()", "write()", "print()", "log()"], ans: 2 },
+            { q: "20. What is a 'Render Farm'?", options: ["A place to grow vegetables", "A network of computers for rendering", "A plugin for grass creation", "A backup storage system"], ans: 1 }
+        ];
+
+        function toggleQuiz() {
+            const container = document.getElementById('quiz-container');
+            const btn = document.getElementById('start-btn');
+            
+            if(container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btn.classList.add('hidden');
+                renderQuestions();
+            } else {
+                container.classList.add('hidden');
+                btn.classList.remove('hidden');
+                document.getElementById('quiz-form').reset();
+            }
+        }
+
+        function renderQuestions() {
+            const list = document.getElementById('questions-list');
+            list.innerHTML = ''; // Clear existing
+
+            questions.forEach((q, index) => {
+                const html = `
+                    <div class="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 transition-all hover:border-zinc-700">
+                        <p class="font-bold text-white mb-3 text-lg">${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                            ${q.options.map((opt, i) => `
+                                <div>
+                                    <input type="radio" name="q${index}" id="q${index}_opt${i}" value="${i}" class="hidden peer">
+                                    <label for="q${index}_opt${i}" class="block p-3 rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-400 cursor-pointer hover:bg-zinc-700 transition-colors peer-checked:border-orange-500 peer-checked:text-orange-400 peer-checked:bg-orange-900/20">
+                                        <span class="w-6 h-6 inline-flex items-center justify-center rounded-full border border-zinc-600 mr-2 text-xs font-bold peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500">${String.fromCharCode(65+i)}</span>
+                                        ${opt}
+                                    </label>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Feedback Area -->
+                        <div id="feedback-${index}" class="hidden mb-3"></div>
+
+                        <!-- Reveal/Retract Button -->
+                        <button type="button" onclick="toggleAnswer(${index})" id="btn-${index}" class="text-sm bg-zinc-800 border border-zinc-600 hover:bg-zinc-700 text-zinc-300 px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2">
+                            <i class="fas fa-eye"></i> Reveal Answer
+                        </button>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function toggleAnswer(index) {
+            const feedback = document.getElementById(`feedback-${index}`);
+            const btn = document.getElementById(`btn-${index}`);
+            
+            // Check if currently showing (not hidden)
+            const isShowing = !feedback.classList.contains('hidden');
+
+            if (isShowing) {
+                // HIDE / RETRACT Logic
+                feedback.classList.add('hidden');
+                btn.innerHTML = '<i class="fas fa-eye"></i> Reveal Answer';
+                // Note: We keep inputs disabled to prevent re-guessing after seeing answer
+            } else {
+                // REVEAL Logic
+                const q = questions[index];
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const inputs = document.querySelectorAll(`input[name="q${index}"]`);
+
+                const correctIndex = q.ans;
+                const correctText = q.options[correctIndex];
+                const letter = String.fromCharCode(65 + correctIndex);
+
+                let html = '';
+                let styleClass = '';
+
+                if (selected) {
+                    const userVal = parseInt(selected.value);
+                    if (userVal === correctIndex) {
+                        html = `<div class="text-emerald-400 font-bold mb-1"><i class="fas fa-check-circle mr-2"></i>Correct!</div>`;
+                        styleClass = "p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20";
+                    } else {
+                        html = `<div class="text-red-400 font-bold mb-1"><i class="fas fa-times-circle mr-2"></i>Incorrect.</div>`;
+                        styleClass = "p-3 rounded-lg bg-red-500/10 border border-red-500/20";
+                    }
+                } else {
+                     html = `<div class="text-zinc-400 mb-1 italic">Skipped.</div>`;
+                     styleClass = "p-3 rounded-lg bg-zinc-800 border border-zinc-700";
+                }
+
+                // Append Correct Answer info
+                html += `<div class="text-zinc-300">The correct answer is: <span class="text-orange-400 font-bold">${letter}) ${correctText}</span></div>`;
+
+                // Update Feedback DOM
+                feedback.innerHTML = html;
+                feedback.className = `block mb-3 ${styleClass} animate-fade-in-up`;
+                feedback.classList.remove('hidden');
+
+                // Update Button State to "Hide"
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Answer';
+                
+                // Disable inputs to lock in the attempt
+                inputs.forEach(input => input.disabled = true);
+            }
+        }
+    </script>
+</body>
+</html>

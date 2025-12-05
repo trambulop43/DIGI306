@@ -1,0 +1,119 @@
+/* Base Theme - Consistent with Week 1 */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #18181b; /* Zinc-950 (Week 1 Color) */
+    color: #e2e8f0;            /* Slate-200 */
+}
+
+/* Typography Utility */
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #fb923c, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glass Panel Effect (Shared) */
+.glass-panel {
+    background: rgba(39, 39, 42, 0.6); /* Zinc-800 with opacity */
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(82, 82, 91, 0.3); /* Zinc-600 border */
+    transition: all 0.3s ease;
+}
+
+/* Navigation Bar */
+.nav-glass {
+    background-color: rgba(24, 24, 27, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #27272a;
+}
+
+/* IDE / Code Editor Styles */
+.ide-container {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.line-numbers {
+    color: #6e7681;
+    background-color: #1e1e1e;
+    text-align: right;
+    padding-right: 1rem;
+    user-select: none;
+    border-right: 1px solid #333;
+}
+
+textarea.code-input {
+    background: transparent;
+    color: #d4d4d4;
+    caret-color: #fff;
+    outline: none;
+    resize: none;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* Documentation / Reference Sidebar */
+.doc-sidebar-btn {
+    text-align: left;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #94a3b8;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.doc-sidebar-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #4b4949;
+}
+
+.doc-sidebar-btn.active {
+    background-color: rgba(59, 130, 246, 0.1); /* Blue tint for active state */
+    color: #60a5fa;
+    border-left-color: #3b82f6;
+    font-weight: 600;
+}
+
+.code-example {
+    background-color: #1e293b;
+    border-left: 4px solid #3b82f6;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    border-radius: 0 4px 4px 0;
+}
+
+.summary-box {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid #334155;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Custom Radio Button Styling (Week 1 Quiz) */
+input[type="radio"]:checked + label {
+    border-color: #f97316;
+    background-color: rgba(249, 115, 22, 0.1);
+    color: #fb923c;
+}
