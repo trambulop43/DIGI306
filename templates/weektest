@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 3: Control Flow & Logic Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        body { background-color: #18181b; color: #d4d4d8; font-family: 'Inter', sans-serif; }
+        
+        /* THE EDITOR BOX */
+        .editor-container { 
+            position: relative; 
+            background: #0d0d0d; 
+            height: 400px; 
+            overflow: hidden; 
+        }
+
+        #code-editor, #code-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            border: none;
+            white-space: pre;
+            tab-size: 4;
+            box-sizing: border-box;
+        }
+
+        /* User types here - makes text invisible but keeps caret visible */
+        #code-editor {
+            background: transparent;
+            color: transparent;
+            caret-color: #a855f7;
+            resize: none;
+            outline: none;
+            z-index: 2;
+            overflow: auto;
+        }
+
+        /* Displays the colored text */
+        #code-highlight {
+            color: #d4d4d8;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* SYNTAX COLORING */
+        .k { color: #c084fc; font-weight: bold; } /* Keywords */
+        .s { color: #86efac; }                   /* Strings */
+        .f { color: #60a5fa; }                   /* Functions */
+        .n { color: #fca5a5; }                   /* Numbers */
+        .c { color: #71717a; font-style: italic; } /* Comments */
+        .op { color: #f472b6; }                  /* Operators */
+
+        .tab-btn.active { border-bottom: 2px solid #a855f7; background: rgba(168, 85, 247, 0.1); color: white; }
+        .glass-panel { background: rgba(39, 39, 42, 0.5); backdrop-filter: blur(10px); }
+        .custom-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-purple-900/50">
+
+    <nav class="border-b border-zinc-800 p-4 sticky top-0 z-50 bg-[#18181b]/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex items-center text-sm gap-2">
+            <span class="text-zinc-400"><i class="fas fa-home"></i> Syllabus</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-purple-400 font-bold bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">Week 3: Control Flow</span>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 space-y-12">
+        <header class="space-y-4">
+            <h1 class="text-5xl font-bold text-white tracking-tight">Logic & <span class="text-purple-400">Decision Making</span></h1>
+            <p class="text-zinc-400 max-w-2xl text-lg">Master Python's ability to choose paths and repeat actions using <code>if</code> statements and <code>loops</code>.</p>
+        </header>
+
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-white">Interactive Python Lab</h2>
+                <span id="current-scenario" class="text-xs font-mono text-purple-500 font-bold uppercase tracking-tighter">Initializing...</span>
+            </div>
+            
+            <div class="glass-panel rounded-xl border border-zinc-700 overflow-hidden shadow-2xl">
+                <div class="bg-zinc-900/80 border-b border-zinc-800 flex overflow-x-auto custom-scroll" id="tab-container"></div>
+                
+                <div class="flex flex-col md:flex-row h-[500px]">
+                    <div class="flex-1 relative border-r border-zinc-800">
+                        <div class="editor-container">
+                            <div id="code-highlight"></div>
+                            <textarea id="code-editor" spellcheck="false" oninput="highlightLogic(); syncScroll();" onscroll="syncScroll();"></textarea>
+                        </div>
+                        <div class="absolute bottom-0 w-full p-4 bg-zinc-900/90 border-t border-zinc-800 flex justify-between items-center z-10">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Python 3.11 Runtime</p>
+                            <button onclick="runCode()" class="bg-purple-600 hover:bg-purple-500 text-white px-6 py-2 rounded font-bold transition-all flex items-center gap-2">
+                                <i class="fas fa-play text-xs"></i> Run Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-1/3 bg-black flex flex-col">
+                        <div class="p-2 border-b border-zinc-800 bg-zinc-900 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Output Console</div>
+                        <div id="console-output" class="flex-1 p-6 font-mono text-sm text-green-400 overflow-y-auto space-y-2">
+                            <div class="text-zinc-600 italic">Waiting for execution...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                <span class="h-6 w-1 bg-green-500 rounded-full"></span> 10 Practice Drills
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="drills-grid"></div>
+        </section>
+
+        <section class="space-y-6 pb-20">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                <span class="h-6 w-1 bg-blue-500 rounded-full"></span> Logic Assignments
+            </h2>
+            <div class="space-y-4" id="assignments-container"></div>
+        </section>
+    </main>
+
+    <script>
+        // --- DATA ---
+        const scenarios = [
+            { name: "Basic If", code: "temp = 30\n\nif temp > 25:\n    print('It is hot outside!')" },
+            { name: "If/Else", code: "is_raining = True\n\nif is_raining:\n    print('Grab an umbrella')\nelse:\n    print('Enjoy the sun')" },
+            { name: "Elif Chain", code: "score = 85\n\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelse:\n    print('C')" },
+            { name: "Simple Range", code: "for i in range(5):\n    print(f'Count: {i}')" },
+            { name: "While Loop", code: "x = 3\nwhile x > 0:\n    print(x)\n    x -= 1\nprint('Blast off!')" },
+            { name: "Membership", code: "names = ['Alice', 'Bob']\nif 'Alice' in names:\n    print('Found her!')" }
+        ];
+
+        const drills = [
+            { id: 1, title: "The Counter", desc: "Print 0-4 using range(5).", sol: "for i in range(5):\n    print(i)" },
+            { id: 2, title: "Even Filter", desc: "Print only even numbers from 1 to 10.", sol: "for i in range(1, 11):\n    if i % 2 == 0:\n        print(i)" },
+            { id: 3, title: "Sum List", desc: "Calculate sum of [10, 20, 30].", sol: "nums = [10, 20, 30]\ntotal = 0\nfor n in nums:\n    total += n\nprint(total)" }
+        ];
+
+        const assignments = [
+            { title: "Grade Calculator", task: "Assign letter grades (A, B, C, F) to a score variable.", sol: "score = 85\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelse:\n    print('F')" },
+            { title: "Star Pyramid", task: "Print a 5-level right triangle of stars.", sol: "for i in range(1, 6):\n    print('*' * i)" }
+        ];
+
+        // --- HIGHLIGHTER LOGIC ---
+        function highlightLogic() {
+            const editor = document.getElementById('code-editor');
+            const display = document.getElementById('code-highlight');
+            let code = editor.value;
+
+            // Escaping HTML characters
+            code = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            
+            // Regex Highlighting
+            code = code.replace(/#.*$/gm, '<span class="c">$&</span>'); 
+            code = code.replace(/\b(if|else|elif|for|while|in|break|continue|True|False|not|and|or|def|return)\b/g, '<span class="k">$1</span>'); 
+            code = code.replace(/\b(print|input|int|float|range|len|str)\b(?=\()/g, '<span class="f">$1</span>'); 
+            code = code.replace(/(['"])(?:(?!\1).|\\\1)*\1/g, '<span class="s">$&</span>'); 
+            code = code.replace(/\b\d+\b/g, '<span class="n">$&</span>'); 
+            code = code.replace(/(\+|\-|\*|\/|\=|\>|\<)/g, '<span class="op">$1</span>'); 
+
+            display.innerHTML = code + "\n";
+        }
+
+        function syncScroll() {
+            const editor = document.getElementById('code-editor');
+            const display = document.getElementById('code-highlight');
+            display.scrollTop = editor.scrollTop;
+            display.scrollLeft = editor.scrollLeft;
+        }
+
+        // --- UI RENDERERS ---
+        const tabCont = document.getElementById('tab-container');
+        scenarios.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.className = `tab-btn whitespace-nowrap px-6 py-3 text-xs font-bold uppercase tracking-widest text-zinc-500 transition-all border-r border-zinc-800`;
+            btn.textContent = s.name;
+            btn.onclick = () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'text-white'));
+                btn.classList.add('active', 'text-white');
+                document.getElementById('code-editor').value = s.code;
+                document.getElementById('current-scenario').textContent = s.name;
+                highlightLogic();
+            };
+            if(i === 0) { 
+                btn.classList.add('active', 'text-white'); 
+                document.getElementById('code-editor').value = s.code;
+                document.getElementById('current-scenario').textContent = s.name;
+            }
+            tabCont.appendChild(btn);
+        });
+
+        const drillGrid = document.getElementById('drills-grid');
+        drills.forEach(d => {
+            drillGrid.innerHTML += `
+                <div class="glass-panel p-5 rounded-lg border border-zinc-800">
+                    <h4 class="font-bold text-white mb-2 text-sm">${d.id}. ${d.title}</h4>
+                    <p class="text-xs text-zinc-500 mb-4 h-8">${d.desc}</p>
+                    <button onclick="toggleSol('sol-drill-${d.id}')" class="text-xs text-green-400 font-bold hover:text-green-300 transition-colors">View Solution</button>
+                    <div id="sol-drill-${d.id}" class="hidden mt-3 p-3 bg-black rounded font-mono text-[11px] text-zinc-400 border border-zinc-800 whitespace-pre">${d.sol}</div>
+                </div>`;
+        });
+
+        const assignCont = document.getElementById('assignments-container');
+        assignments.forEach((a, i) => {
+            assignCont.innerHTML += `
+                <div class="glass-panel p-6 rounded-xl border border-zinc-800 border-l-4 border-l-purple-500">
+                    <h3 class="font-bold text-white mb-2">${a.title}</h3>
+                    <p class="text-sm text-zinc-400 mb-4">${a.task}</p>
+                    <button onclick="toggleSol('sol-assign-${i}')" class="text-xs text-purple-400 font-bold uppercase tracking-widest hover:underline">Check Solution</button>
+                    <div id="sol-assign-${i}" class="hidden mt-4 p-4 bg-black rounded font-mono text-xs text-purple-300 border border-zinc-800 whitespace-pre">${a.sol}</div>
+                </div>`;
+        });
+
+        function toggleSol(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+        // --- PYODIDE ENGINE ---
+        let pyodideInstance = null;
+        async function initPy() {
+            try {
+                pyodideInstance = await loadPyodide();
+                document.getElementById('current-scenario').textContent = "Python Ready";
+                highlightLogic();
+            } catch (err) {
+                console.error("Pyodide failed to load", err);
+            }
+        }
+        initPy();
+
+        async function runCode() {
+            const output = document.getElementById('console-output');
+            output.innerHTML = '<div class="text-zinc-500">Executing...</div>';
+            
+            try {
+                // Redirect stdout to capture print statements
+                await pyodideInstance.runPythonAsync(`
+                    import sys
+                    import io
+                    sys.stdout = io.StringIO()
+                `);
+                
+                const userCode = document.getElementById('code-editor').value;
+                await pyodideInstance.runPythonAsync(userCode);
+                
+                const stdout = await pyodideInstance.runPythonAsync("sys.stdout.getvalue()");
+                output.innerHTML = stdout ? `<div>${stdout}</div>` : '<div class="text-zinc-600 italic">Code executed successfully (no output).</div>';
+            } catch (err) {
+                output.innerHTML = `<div class="text-red-400 font-bold">Error:</div><div class="text-red-300 text-xs">${err}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Logic Marathon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; min-height: 100vh; }
+        .code-block { font-family: 'JetBrains Mono', monospace; background-color: #000; color: #d4d4d8; padding: 1.25rem; border-radius: 0.5rem; border: 1px solid #27272a; margin: 1rem 0; white-space: pre-wrap; font-size: 0.9rem; line-height: 1.5; }
+        .option-card { transition: all 0.2s ease; cursor: pointer; border: 1px solid #27272a; }
+        .option-card:hover { border-color: #a855f7; background-color: #18181b; }
+        .option-card.selected { border-color: #a855f7; background-color: #3b0764; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.3s ease-out forwards; }
+        .hidden { display: none; }
+        
+        /* New Result Styles */
+        .report-card { border: 1px solid #27272a; border-radius: 0.75rem; background: #18181b; overflow: hidden; margin-bottom: 1rem; }
+        .report-header { padding: 1rem; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; }
+        .report-body { padding: 1rem; font-size: 0.85rem; }
+        .status-correct { color: #10b981; }
+        .status-incorrect { color: #ef4444; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Navigation -->
+        <nav class="flex justify-between items-center mb-8">
+            <a href="/" class="text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
+                <i class="fas fa-chevron-left"></i> Back to Hub
+            </a>
+            <div class="text-zinc-600 font-bold text-xs tracking-widest uppercase">Academic Assessment</div>
+        </nav>
+
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-white mb-2">Python <span class="text-purple-500">Logic Marathon</span></h1>
+            <p id="header-desc" class="text-zinc-400">15 MCQ • 10 Identification</p>
+        </header>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 shadow-2xl max-w-md mx-auto">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-purple-500/30">
+                    <i class="fas fa-terminal text-purple-500 text-2xl"></i>
+                </div>
+                <h2 class="text-xl font-bold text-white">Student Entry</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-zinc-400 mb-1">Full Name</label>
+                    <input type="text" id="user-name" class="w-full bg-black border border-zinc-700 rounded-lg p-3 text-white focus:outline-none focus:border-purple-500" placeholder="Juan Dela Cruz">
+                </div>
+                <button onclick="initializeQuiz()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-lg transition-all">
+                    Begin Assessment
+                </button>
+            </div>
+            <p id="error-msg" class="text-red-400 text-xs mt-4 text-center hidden">Please enter your name.</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden bg-zinc-900 border border-zinc-800 rounded-xl p-6 md:p-8 shadow-2xl">
+            <div class="w-full bg-zinc-800 h-1.5 rounded-full mb-6 overflow-hidden">
+                <div id="progress-bar" class="bg-purple-600 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div id="question-content" class="animate-fade min-h-[300px]"></div>
+            <div class="mt-8 flex justify-between">
+                <button id="prev-btn" onclick="handlePrev()" class="bg-zinc-800 text-zinc-300 px-6 py-3 rounded-lg disabled:opacity-30">Previous</button>
+                <button id="next-btn" onclick="handleNext()" class="bg-purple-600 text-white px-6 py-3 rounded-lg">Next</button>
+            </div>
+            <p id="save-status" class="text-center text-[10px] text-zinc-600 mt-4 uppercase tracking-widest">Autosaving progress to host...</p>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden bg-zinc-900 border border-zinc-800 rounded-xl p-10 max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-2">Assessment Results</h2>
+                <div id="final-score" class="text-7xl font-black text-purple-500 mb-6">0 / 25</div>
+                <button onclick="downloadResults()" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-lg font-bold transition-all">
+                    <i class="fas fa-download mr-2"></i> Download Local Copy
+                </button>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-8">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="fas fa-clipboard-list text-purple-500"></i> Review Your Answers
+                </h3>
+                <div id="detailed-report-list" class="space-y-4">
+                    <!-- Detailed Report Items go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const QUESTIONS_PATH = "{{ url_for('static', filename='questions.json') }}";
+        
+        let userName = "";
+        let sessionId = "";
+        let currentIdx = 0;
+        let activeQuestions = [];
+        let userAnswers = [];
+
+        async function initializeQuiz() {
+            const input = document.getElementById('user-name');
+            if (!input.value.trim()) {
+                document.getElementById('error-msg').classList.remove('hidden');
+                return;
+            }
+            userName = input.value.trim();
+            // Create a unique Session ID
+            sessionId = Math.random().toString(36).substr(2, 9).toUpperCase();
+
+            try {
+                const response = await fetch(QUESTIONS_PATH);
+                if (!response.ok) throw new Error("File not found");
+                
+                const data = await response.json();
+                
+                const mcqs = shuffle(data.mcqs || []).slice(0, 15).map(q => ({...q, type:'mcq'}));
+                const fills = shuffle(data.identifications || []).slice(0, 10).map(q => ({...q, type:'fill'}));
+                
+                activeQuestions = [...mcqs, ...fills];
+                userAnswers = new Array(activeQuestions.length).fill(null);
+
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('quiz-container').classList.remove('hidden');
+                renderQuestion();
+            } catch (err) {
+                alert("Error loading questions. Ensure questions.json is in your static folder.");
+            }
+        }
+
+        function shuffle(a) {
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIdx];
+            const content = document.getElementById('question-content');
+            document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / 25) * 100}%`;
+            
+            let html = `<div class="text-sm text-purple-500 font-bold mb-2 uppercase">Question ${currentIdx + 1} of 25</div>`;
+            html += `<div class="code-block">${q.question || q.q}</div>`;
+            
+            if (q.type === 'mcq') {
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">`;
+                q.options.forEach((opt, i) => {
+                    const sel = userAnswers[currentIdx] === i ? 'selected' : '';
+                    html += `<div onclick="selectOption(${i})" class="option-card p-4 rounded-lg bg-zinc-800 ${sel}">${opt}</div>`;
+                });
+                html += `</div>`;
+            } else {
+                const val = userAnswers[currentIdx] || "";
+                html += `<input type="text" oninput="saveFill(this.value)" value="${val}" class="w-full bg-black border border-zinc-700 p-4 rounded-lg mt-4 text-purple-400 font-mono" placeholder="Type answer...">`;
+            }
+            content.innerHTML = html;
+        }
+
+        window.selectOption = (i) => { 
+            userAnswers[currentIdx] = i; 
+            renderQuestion(); 
+        };
+        
+        window.saveFill = (v) => { 
+            userAnswers[currentIdx] = v; 
+        };
+
+        async function handleNext() {
+            // Save to server on every 'Next' click
+            await saveSessionToServer(false);
+            
+            if (currentIdx < 24) { 
+                currentIdx++; 
+                renderQuestion(); 
+            } else { 
+                finish(); 
+            }
+        }
+
+        function handlePrev() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+
+        async function finish() {
+            await saveSessionToServer(true); // Final Save
+            
+            let score = 0;
+            const reportList = document.getElementById('detailed-report-list');
+            reportList.innerHTML = '';
+
+            activeQuestions.forEach((q, i) => {
+                const studentAnsRaw = userAnswers[i];
+                let isCorrect = false;
+                let studentDisplay = "";
+                let correctDisplay = "";
+
+                if (q.type === 'mcq') {
+                    isCorrect = studentAnsRaw === q.correct;
+                    studentDisplay = studentAnsRaw !== null ? q.options[studentAnsRaw] : "No Answer";
+                    correctDisplay = q.options[q.correct];
+                } else {
+                    const cleanStudent = (studentAnsRaw || "").toLowerCase().trim();
+                    const cleanCorrect = (q.answer || q.ans).toLowerCase().trim();
+                    isCorrect = cleanStudent === cleanCorrect;
+                    studentDisplay = studentAnsRaw || "No Answer";
+                    correctDisplay = q.answer || q.ans;
+                }
+
+                if (isCorrect) score++;
+
+                reportList.innerHTML += `
+                    <div class="report-card">
+                        <div class="report-header">
+                            <span class="font-bold text-zinc-300">Question ${i + 1}</span>
+                            <span class="${isCorrect ? 'status-correct' : 'status-incorrect'} font-bold">
+                                <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-times-circle'} mr-1"></i>
+                                ${isCorrect ? 'Correct' : 'Incorrect'}
+                            </span>
+                        </div>
+                        <div class="report-body space-y-2">
+                            <div class="text-zinc-500 italic mb-2">${q.question || q.q}</div>
+                            <div class="flex justify-between border-t border-zinc-800 pt-2">
+                                <span class="text-zinc-400">Your Answer:</span>
+                                <span class="${isCorrect ? 'text-green-400' : 'text-red-400'} font-medium">${studentDisplay}</span>
+                            </div>
+                            ${!isCorrect ? `
+                            <div class="flex justify-between">
+                                <span class="text-zinc-400">Correct Answer:</span>
+                                <span class="text-purple-400 font-medium">${correctDisplay}</span>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / 25`;
+        }
+
+        function generateReportContent(isFinished) {
+            const dateStr = new Date().toLocaleString();
+            let text = `========================================\n`;
+            text += `PYTHON LOGIC MARATHON REPORT ${isFinished ? '[FINISHED]' : '[IN-PROGRESS]'}\n`;
+            text += `========================================\n`;
+            text += `Student: ${userName}\n`;
+            text += `Session ID: ${sessionId}\n`;
+            text += `Score: ${isFinished ? document.getElementById('final-score').innerText : 'Calculating...'}\n`;
+            text += `Date: ${dateStr}\n\n`;
+
+            activeQuestions.forEach((q, i) => {
+                const ans = userAnswers[i];
+                let isCorrect = false;
+                let studentDisplay = "";
+                let correctDisplay = "";
+
+                if (q.type === 'mcq') {
+                    isCorrect = ans === q.correct;
+                    studentDisplay = ans !== null ? q.options[ans] : "[NO ANSWER]";
+                    correctDisplay = q.options[q.correct];
+                } else {
+                    isCorrect = (ans || "").toLowerCase().trim() === (q.answer || q.ans).toLowerCase().trim();
+                    studentDisplay = ans || "[NO ANSWER]";
+                    correctDisplay = q.answer || q.ans;
+                }
+
+                text += `Q${i+1}: ${isCorrect ? '[CORRECT]' : '[INCORRECT]'}\n`;
+                text += `Question: ${q.question || q.q}\n`;
+                text += `Student Answer: ${studentDisplay}\n`;
+                if(!isCorrect) text += `Correct Answer: ${correctDisplay}\n`;
+                text += `----------------------------------------\n`;
+            });
+            return text;
+        }
+
+        async function saveSessionToServer(isFinished) {
+            const content = generateReportContent(isFinished);
+            const statusEl = document.getElementById('save-status');
+            
+            // Format for file: Student_Name_SessionID_Date.txt
+            const fileNameDate = new Date().toISOString().split('T')[0];
+            const safeName = userName.replace(/\s+/g, '_');
+            const fileName = `${safeName}_${sessionId}_${fileNameDate}.txt`;
+
+            try {
+                // We send this to the backend flask app
+                const response = await fetch('/save_quiz', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        filename: fileName,
+                        content: content
+                    })
+                });
+                
+                if (response.ok) {
+                    statusEl.innerText = "Sync Complete: Host PC Updated";
+                    statusEl.classList.replace('text-zinc-600', 'text-green-500');
+                }
+            } catch (err) {
+                console.error("Save failed", err);
+                statusEl.innerText = "Sync Failed: Host Offline";
+                statusEl.classList.replace('text-zinc-600', 'text-red-500');
+            }
+            
+            // Reset status after 2 seconds
+            setTimeout(() => {
+                statusEl.innerText = "Autosaving progress to host...";
+                statusEl.className = "text-center text-[10px] text-zinc-600 mt-4 uppercase tracking-widest";
+            }, 2000);
+        }
+
+        function downloadResults() {
+            const content = generateReportContent(true);
+            const safeName = userName.replace(/\s+/g, '_');
+            const blob = new Blob([content], {type:'text/plain'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Python_Quiz_${safeName}.txt`;
+            a.click();
+        }
+    </script>
+</body>
+</html>

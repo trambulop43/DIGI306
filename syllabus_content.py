@@ -13,7 +13,7 @@ instructor_profile = {
     "schedule_lab": "3:00 PM - 6:00 PM"
 }
 
-# Added 'id' for routing and 'status' for locking logic.
+# The weeks are modulated here.
 syllabus_weeks = [
     {
         "id": "week1",
@@ -29,15 +29,28 @@ syllabus_weeks = [
     },
     {
         "id": "week2",
-        "week": "Week 2-3",
-        "title": "Python Fundamentals for Animation",
+        "week": "Week 2",
+        "title": "Python Basics: Syntax & Variables",
         "topics": [
-            "Introduction to Python",
-            "Data types and Operators",
-            "Control Flow (If/Else, Loops)"
+            "Setting up the Environment",
+            "Variables & Data Types",
+            "Basic Operators (+, -, *, /)"
         ],
-        "activity": "Basic Python exercises & simple script creation",
+        "activity": "Create a 'Character Stats' script using variables",
         "icon": "code",
+        "status": "active"
+    },
+    {
+        "id": "week3",
+        "week": "Week 3",
+        "title": "Python Control Flow & Logic",
+        "topics": [
+            "Conditionals (If/Else)",
+            "Looping Structures (For/While)",
+            "Writing Functions"
+        ],
+        "activity": "Logic Gates & Automation Loops",
+        "icon": "code-branch",
         "status": "upcoming"
     },
     {

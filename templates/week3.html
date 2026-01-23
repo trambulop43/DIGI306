@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 3: Control Flow & Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        body { background-color: #18181b !important; color: #d4d4d8 !important; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(39, 39, 42, 0.6) !important; backdrop-filter: blur(12px); border: 1px solid rgba(82, 82, 91, 0.3); }
+        .nav-glass { background-color: rgba(24, 24, 27, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #27272a; }
+        .tab-btn { transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .tab-btn.active { border-bottom-color: #a855f7 !important; color: white !important; background: rgba(168, 85, 247, 0.1); }
+        
+        /* Dark Coding Format */
+        #code-editor {
+            background-color: #0d0d0d !important;
+            color: #93c5fd !important; /* Soft Blue Code */
+            caret-color: #a855f7;
+        }
+        #console-output {
+            background-color: #0d0d0d !important;
+            color: #4ade80 !important; /* Terminal Green */
+        }
+        .solution-box { 
+            background: #000000 !important; 
+            border: 1px solid #3f3f46; 
+            border-radius: 8px; 
+            padding: 12px; 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 0.8rem; 
+            line-height: 1.5; 
+            white-space: pre-wrap; 
+        }
+        #code-highlight { z-index: 1; pointer-events: none; color: #93c5fd; }
+        
+        /* Syntax Colors */
+        .k { color: #c084fc !important; font-weight: bold; } /* Keywords (if, for, in) */
+        .s { color: #86efac !important; }                  /* Strings ("hello") */
+        .f { color: #60a5fa !important; }                  /* Functions (print, input) */
+        .c { color: #71717a !important; font-style: italic; } /* Comments (#) */
+        .n { color: #fca5a5 !important; }                  /* Numbers (100) */
+        
+        .tab-btn.active { border-bottom: 2px solid #a855f7; color: white; background: rgba(168, 85, 247, 0.1); }
+        #console-output { background: #0d0d0d; color: #4ade80; font-family: 'JetBrains Mono', monospace; }
+        .solution-box { background: #050505; border: 1px solid #27272a; color: #d4d4d8; padding: 15px; border-radius: 8px; font-size: 0.85rem; }
+    </style>
+
+</head>
+<body class="bg-[#18181b] text-zinc-300 antialiased selection:bg-purple-900 selection:text-white">
+
+    <nav class="nav-glass p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center text-sm gap-2">
+            <a href="{{ url_for('home') }}" class="text-zinc-400 hover:text-white transition-colors"><i class="fas fa-home"></i> Syllabus</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-purple-400 font-bold bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">Week 3</span>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 md:p-10 space-y-20">
+
+        <header class="flex flex-col md:flex-row gap-8 items-center">
+            <div class="flex-1 space-y-4">
+                <div class="inline-flex items-center gap-2 text-purple-400 border border-purple-500/30 bg-purple-500/10 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <i class="fas fa-code-branch"></i> Module 3
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Control Flow & <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Logic</span></h1>
+                <p class="text-lg text-zinc-400 leading-relaxed max-w-2xl">
+                    Control flow allows your program to make decisions and repeat tasks. It is the core logic of programming.
+                </p>
+            </div>
+        </header>
+
+        
+
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i class="fas fa-traffic-light text-purple-400"></i> Decision Making</h2>
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-purple-500">
+                    <p class="mb-4 text-sm text-zinc-400">Code runs from top to bottom, but <strong>if</strong> statements allow you to run lines <em>only if</em> a condition is met.</p>
+                    <ul class="text-sm space-y-2 mb-4 text-zinc-300">
+                        <li><span class="text-purple-400 font-bold">if:</span> Checks a specific condition.</li>
+                        <li><span class="text-purple-400 font-bold">elif:</span> Short for "Else If", checks another condition if the first was False.</li>
+                        <li><span class="text-purple-400 font-bold">else:</span> Runs if all previous checks failed.</li>
+                    </ul>
+                    <div class="font-mono bg-[#0d0d0d] p-4 rounded-lg border border-zinc-800 text-xs">
+                        <span class="c"># Example: Checking age</span><br>
+                        age = <span class="n">18</span><br>
+                        <span class="k">if</span> age >= <span class="n">18</span>:<br>
+                        &nbsp;&nbsp;<span class="f">print</span>(<span class="s">"You are an adult."</span>)<br>
+                        <span class="k">else</span>:<br>
+                        &nbsp;&nbsp;<span class="f">print</span>(<span class="s">"You are a minor."</span>)
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i class="fas fa-sync text-pink-400"></i> Iteration (Loops)</h2>
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-pink-500">
+                    <p class="mb-4 text-sm text-zinc-400">Loops allow you to iterate over lists or run a block of code multiple times without repeating yourself.</p>
+                    <ul class="text-sm space-y-2 mb-4 text-zinc-300">
+                        <li><span class="text-pink-400 font-bold">for loop:</span> Best for iterating over a known list or range.</li>
+                        <li><span class="text-pink-400 font-bold">while loop:</span> Keeps running as long as a condition is True.</li>
+                    </ul>
+                    <div class="font-mono bg-[#0d0d0d] p-4 rounded-lg border border-zinc-800 text-xs">
+                        <span class="c"># Example: Counting</span><br>
+                        numbers = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]<br>
+                        <span class="k">for</span> num <span class="k">in</span> numbers:<br>
+                        &nbsp;&nbsp;<span class="f">print</span>(<span class="s">f"Number: {num}"</span>)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-white">Interactive Python Lab</h2>
+            <div class="glass-panel rounded-xl border border-zinc-700 overflow-hidden flex flex-col h-[550px] shadow-2xl">
+                <div class="bg-zinc-900/50 border-b border-zinc-700 flex overflow-x-auto custom-scroll" id="tab-container"></div>
+                <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+                    <div class="flex-1 flex flex-col border-r border-zinc-700">
+                        <textarea id="code-editor" class="flex-1 p-6 font-mono text-sm text-zinc-300 bg-transparent outline-none resize-none whitespace-pre overflow-x-auto" spellcheck="false"></textarea>
+                        <div class="p-4 bg-zinc-900 border-t border-zinc-700 flex justify-between items-center">
+                            <span id="current-scenario" class="text-xs text-purple-400 font-bold uppercase tracking-widest">Scenario 1</span>
+                            <button onclick="runCode()" class="bg-purple-600 hover:bg-purple-500 text-white px-8 py-2 rounded font-bold transition-all">Run Code</button>
+                        </div>
+                    </div>
+                        <div class="w-full md:w-1/3 bg-[#0d0d0d] flex flex-col">
+                            <div class="p-2 border-b border-zinc-800 bg-zinc-900 text-xs font-bold text-zinc-500 uppercase">Console</div>
+                            <div id="console-output" class="flex-1 p-4 font-mono text-xs overflow-y-auto space-y-1"></div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3"><div class="h-8 w-1 bg-green-500 rounded-full"></div> 10 Quick Drills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="drills-grid"></div>
+        </section>
+
+        <section class="space-y-8 pb-20">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3"><div class="h-8 w-1 bg-blue-500 rounded-full"></div> 5 Logic Assignments</h2>
+            <div class="space-y-6" id="assignments-container"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // Lab Scenarios (20 Examples)
+        const scenarios = [
+            { 
+                name: "Basic If", 
+                code: "# 1. Create a variable called 'temp' and set it to 30\ntemp = 30\n\n# 2. 'if' checks if the condition (temp > 25) is True\nif temp > 25:\n    # 3. This line only runs because 30 is greater than 25\n    print('It is hot outside!')" 
+            },
+            { 
+                name: "If/Else", 
+                code: "# 1. Assign a Boolean value (True) to 'is_raining'\nis_raining = True\n\n# 2. Check the condition\nif is_raining:\n    # 3. Runs if the condition is True\n    print('Grab an umbrella')\nelse:\n    # 4. Runs if the condition is False\n    print('Enjoy the sun')" 
+            },
+            { 
+                name: "Elif Chain", 
+                code: "# 1. Set the score variable\nscore = 85\n\n# 2. Check the first condition\nif score >= 90:\n    print('A')\n# 3. 'elif' (else if) checks this only if the first condition was False\nelif score >= 80:\n    print('B')\n# 4. 'else' handles everything else\nelse:\n    print('C')" 
+            },
+            { 
+                name: "Simple Range", 
+                code: "# 1. range(5) creates a sequence of numbers from 0 to 4\n# 2. The loop runs 5 times; 'i' changes each time\nfor i in range(5):\n    # 3. Use an 'f-string' to print the current value of i\n    print(f'Count: {i}')" 
+            },
+            { 
+                name: "List Loop", 
+                code: "# 1. Create a list (collection) of colors\ncolors = ['Red', 'Green', 'Blue']\n\n# 2. Loop through each item in the list one by one\nfor c in colors:\n    # 3. 'c' acts as a placeholder for the current color\n    print(f'Color is {c}')" 
+            },
+            { 
+                name: "While Countdown", 
+                code: "# 1. Start with x at 3\nx = 3\n\n# 2. 'while' repeats as long as the condition (x > 0) is True\nwhile x > 0:\n    print(x)\n    # 3. Subtract 1 from x so the loop eventually stops\n    x -= 1\n\nprint('Blast off!')" 
+            },
+            { 
+                name: "Even Check", 
+                code: "# 1. Loop through numbers 1 to 10\nfor i in range(1, 11):\n    # 2. '%' finds the remainder. If i divided by 2 has 0 remainder, it is even\n    if i % 2 == 0:\n        print(f'{i} is even')" 
+            },
+            { 
+                name: "Break Loop", 
+                code: "# 1. Start a loop for 0 to 9\nfor i in range(10):\n    # 2. Check if i has reached 5\n    if i == 5:\n        # 3. 'break' kills the loop immediately\n        break\n    print(i)" 
+            },
+            { 
+                name: "Continue", 
+                code: "# 1. Start a loop for 0 to 4\nfor i in range(5):\n    # 2. If i is 2...\n    if i == 2:\n        # 3. 'continue' skips the rest of this turn and jumps to number 3\n        continue\n    print(i) # This line is skipped when i is 2" 
+            },
+            { 
+                name: "Nested Logic", 
+                code: "# 1. Outer loop runs for x = 0 and x = 1\nfor x in range(2):\n    # 2. Inner loop runs twice for every SINGLE turn of the outer loop\n    for y in range(2):\n        print(f'Coord: {x},{y}')" 
+            },
+            { 
+                name: "Membership", 
+                code: "# 1. Define a list of names\names = ['Alice', 'Bob']\n\n# 2. 'in' keyword checks if 'Alice' exists inside the list\nif 'Alice' in names:\n    print('Found her!')" 
+            },
+            { 
+                name: "Logical AND", 
+                code: "age = 20\nhas_id = True\n\n# 1. 'and' requires BOTH sides to be True to run the code\nif age >= 18 and has_id:\n    print('Entry Allowed')" 
+            },
+            { 
+                name: "Logical OR", 
+                code: "day = 'Saturday'\n\n# 1. 'or' requires ONLY ONE side to be True\nif day == 'Saturday' or day == 'Sunday':\n    print('Weekend!')" 
+            },
+            { 
+                name: "String Loop", 
+                code: "# 1. Python treats strings like a list of letters\nfor char in 'Python':\n    # 2. .upper() converts the letter to capital\n    print(char.upper())" 
+            },
+            { 
+                name: "Totaling", 
+                code: "nums = [10, 20, 30]\ntotal = 0\n\n# 1. For every number in the list...\nfor n in nums:\n    # 2. Add the number to the running total\n    total += n\n\nprint(total)" 
+            },
+            { 
+                name: "Multiples", 
+                code: "# 1. range(start, stop, step)\n# 2. Start at 0, stop at 20, count by 5s\nfor i in range(0, 21, 5):\n    print(i)" 
+            },
+            { 
+                name: "Input Check", 
+                code: "pw = 'secret'\n\n# 1. '==' compares if the value is exactly the same\nif pw == 'secret':\n    print('Correct')\nelse:\n    print('Denied')" 
+            },
+            { 
+                name: "List Search", 
+                code: "items = [1, 5, 8]\nsearch = 5\n\n# 1. Check if the variable 'search' matches any item in the list\nif search in items:\n    print('Located')" 
+            },
+            { 
+                name: "Negative Filter", 
+                code: "data = [10, -5, 2, -1]\n\n# 1. Loop through data to check each item\nfor d in data:\n    # 2. Only print if the number is less than 0 (negative)\n    if d < 0:\n        print(f'Negative: {d}')" 
+            },
+            { 
+                name: "Boolean Toggle", 
+                code: "light_on = False\n\n# 1. 'not' flips the value. If False, it becomes True\nif not light_on:\n    print('Switching light on...')" 
+            },
+            { 
+                name: "Square Shape", 
+                code: "# 1. Outer loop for rows (3 rows)\nfor i in range(3):\n    # 2. Inner loop for columns (3 stars per row)\n    # 3. end='' prevents moving to a new line immediately\n    for j in range(3):\n        print('* ', end='')\n    # 4. Print an empty line to move to the next row\n    print()" 
+            },
+            { 
+                name: "Right Triangle", 
+                code: "# 1. Loop 5 times\nfor i in range(1, 6):\n    # 2. Multiply the string '*' by the current number 'i'\n    # 3. This creates a growing line of stars\n    print('*' * i)" 
+            },
+            { 
+                name: "Inverted Triangle", 
+                code: "# 1. Start at 5, stop at 0, step by -1 (count backwards)\nfor i in range(5, 0, -1):\n    # 2. Print stars based on the shrinking value of i\n    print('*' * i)" 
+            },
+            { 
+                name: "Hollow Box", 
+                code: "# 1. Define size\nsize = 5\nfor i in range(size):\n    # 2. If it is the first or last row, print a full line\n    if i == 0 or i == size - 1:\n        print('*' * size)\n    else:\n        # 3. Otherwise, print star, spaces, and star for the 'hollow' part\n        print('*' + ' ' * (size - 2) + '*')" 
+            },
+            { 
+                name: "Multiplication Table", 
+                code: "# 1. Create a table for the number 5\nnum = 5\nfor i in range(1, 11):\n    # 2. Calculate and print formatted string\n    print(f'{num} x {i} = {num * i}')" 
+            },
+            { 
+                name: "Nested List Scan", 
+                code: "# 1. A list containing other lists (a matrix)\ngrid = [[1, 2], [3, 4]]\n\n# 2. Loop through each sub-list\nfor row in grid:\n    # 3. Loop through each number in that sub-list\n    for num in row:\n        print(f'Found: {num}')" 
+            },
+            { 
+                name: "Dict Looping", 
+                code: "# 1. Create a dictionary (Key: Value pairs)\nuser = {'name': 'Dev', 'level': 10}\n\n# 2. .items() allows us to loop through both keys and values\nfor key, value in user.items():\n    print(f'The {key} is {value}')" 
+            },
+            { 
+                name: "Character Pyramid", 
+                code: "# 1. Define rows\nn = 5\nfor i in range(n):\n    # 2. Print leading spaces to center the stars\n    print(' ' * (n - i - 1), end='')\n    # 3. Print stars (2*i + 1 creates the odd-numbered pyramid shape)\n    print('*' * (2 * i + 1))" 
+            },
+            { 
+                name: "Filtered Sum", 
+                code: "# 1. List of mixed numbers\nvals = [10, 5, 20, 3, 15]\ntotal = 0\n# 2. Only add to total if the number is greater than 10\nfor v in vals:\n    if v > 10:\n        total += v\nprint(f'Sum of items > 10: {total}')" 
+            },
+            { 
+                name: "Infinite Loop Guard", 
+                code: "# 1. A safe way to use while True\ncount = 0\nwhile True:\n    print(f'Looping... {count}')\n    count += 1\n    # 2. ALWAYS provide an 'if' + 'break' to escape\n    if count >= 3:\n        print('Limit reached. Breaking...')\n        break" 
+            },
+            { 
+                name: "Interactive If", 
+                code: "# 1. Ask the user for their name using input()\nname = input('Enter your name: ')\n\n# 2. Check if the input matches a specific string\nif name == 'Admin':\n    print('Welcome, Administrator.')\nelse:\n    print(f'Hello, {name}!')" 
+            },
+            { 
+                name: "Dynamic Math", 
+                code: "# 1. input() always returns a string, so we use int() to convert it to a number\nnum = int(input('Enter a number to square: '))\n\n# 2. Perform the calculation\nresult = num * num\n\nprint(f'The square of {num} is {result}')" 
+            },
+            { 
+                name: "Voting Eligibility", 
+                code: "# 1. Get user age\nage = int(input('How old are you? '))\n\n# 2. Decision logic based on numerical input\nif age >= 18:\n    print('You are eligible to vote.')\nelse:\n    years_left = 18 - age\n    print(f'Too young! Come back in {years_left} years.')" 
+            },
+            { 
+                name: "Custom Countdown", 
+                code: "# 1. Let the user decide where the loop starts\nstart = int(input('Enter start number: '))\n\n# 2. While loop uses the user's variable\nwhile start > 0:\n    print(f'T-minus {start}')\n    start -= 1\n\nprint('Blast off!')" 
+            },
+            { 
+                name: "Color List Builder", 
+                code: "# 1. Create an empty list\nmy_colors = []\n\n# 2. Loop 3 times to collect user inputs\nfor i in range(3):\n    new_color = input(f'Enter color {i+1} of 3: ')\n    my_colors.append(new_color)\n\nprint(f'Your custom palette: {my_colors}')" 
+            },
+            { 
+                name: "Secret Word Game", 
+                code: "# 1. Define the secret\nsecret = 'python'\n\n# 2. Loop until the user input matches the secret\nwhile True:\n    guess = input('Guess the secret word: ')\n    if guess.lower() == secret:\n        print('Correct! You win.')\n        break\n    else:\n        print('Try again!')" 
+            },
+            { 
+                name: "System: Basic Calculator", 
+                code: "# 1. Get numerical input and convert from String to Float (decimal)\nnum1 = float(input('Enter first number: '))\nnum2 = float(input('Enter second number: '))\n\n# 2. Get the operation type\nprint('Operations: + (Add), - (Sub), * (Mul), / (Div)')\nop = input('Choose operation: ')\n\n# 3. Decision Logic to perform the math\nif op == '+':\n    result = num1 + num2\nelif op == '-':\n    result = num1 - num2\nelif op == '*':\n    result = num1 * num2\nelif op == '/':\n    # 4. Nested if to prevent division by zero error\n    if num2 != 0:\n        result = num1 / num2\n    else:\n        result = 'Error: Division by Zero'\nelse:\n    result = 'Invalid Operation'\n\nprint(f'--- Result: {result} ---')" 
+            }
+        ];
+        // 10 Drills Data
+        const drills = [
+            { id: 1, title: "The Counter", desc: "Print 0-4 using range(5).", sol: "for i in range(5):\n    print(i)" },
+            { id: 2, title: "Even Filter", desc: "Print only even numbers from 1 to 10.", sol: "for i in range(1, 11):\n    if i % 2 == 0:\n        print(i)" },
+            { id: 3, title: "Sum List", desc: "Given nums=[10, 20, 30], calculate the sum.", sol: "nums = [10, 20, 30]\ntotal = 0\nfor n in nums:\n    total += n\nprint(total)" },
+            { id: 4, title: "Negative Check", desc: "Check if num = -5 is negative.", sol: "num = -5\nif num < 0:\n    print('Negative')" },
+            { id: 5, title: "Name Search", desc: "Find 'Bob' in list ['Alice', 'Bob'].", sol: "names = ['Alice', 'Bob']\nif 'Bob' in names:\n    print('Found Bob!')" },
+            { id: 6, title: "While Countdown", desc: "While x > 0, print x then subtract 1.", sol: "x = 5\nwhile x > 0:\n    print(x)\n    x -= 1" },
+            { id: 7, title: "Empty Guard", desc: "Print 'Empty' if list L is empty.", sol: "L = []\nif not L:\n    print('Empty')" },
+            { id: 8, title: "String Len", desc: "Print 'Long' if len('Python') > 5.", sol: "word = 'Python'\nif len(word) > 5:\n    print('Long')" },
+            { id: 9, title: "Password", desc: "Compare pw to 'secret123'.", sol: "pw = 'secret123'\nif pw == 'secret123':\n    print('Access Granted')" },
+            { id: 10, title: "Step Loop", desc: "Print 0, 2, 4, 6 using a step.", sol: "for i in range(0, 7, 2):\n    print(i)" }
+        ];
+
+        const assignments = [
+            { title: "Grade Calculator", task: "Assign letter grades (A, B, C, F) to a score variable using if/elif/else.", sol: "score = 85\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelif score >= 70:\n    print('C')\nelse:\n    print('F')" },
+            { title: "Number Filter", task: "Loop through [12, -5, 0, 4] and print if each is Positive, Negative, or Zero.", sol: "data = [12, -5, 0, 4]\nfor n in data:\n    if n > 0:\n        print(f'{n} is Positive')\n    elif n < 0:\n        print(f'{n} is Negative')\n    else:\n        print('Zero detected')" },
+            { title: "Shopping Cart", task: "Sum items in [19.99, 5.0, 45.0]. If total > 50, apply free shipping.", sol: "cart = [19.99, 5.0, 45.0]\ntotal = 0\nfor item in cart:\n    total += item\n\nif total > 50:\n    print(f'Free Shipping! Total: {total}')\nelse:\n    print(f'Total: {total + 10}')" },
+            { title: "Vowel Counter", task: "Count vowels in 'Automobile' using a loop and a condition.", sol: "text = 'Automobile'\ncount = 0\nfor char in text.lower():\n    if char in 'aeiou':\n        count += 1\nprint(f'Vowels: {count}')" },
+            { title: "Star Pyramid", task: "Print a 5-level star pyramid using nested loops.", sol: "for i in range(1, 6):\n    print('*' * i)" }
+        ];
+
+        const tabCont = document.getElementById('tab-container');
+        const drillGrid = document.getElementById('drills-grid');
+        const assignCont = document.getElementById('assignments-container');
+
+        scenarios.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.className = `tab-btn whitespace-nowrap px-4 py-2 text-xs font-medium text-zinc-400 rounded-md`;
+            btn.textContent = s.name;
+            btn.onclick = () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('code-editor').value = s.code;
+                document.getElementById('current-scenario').textContent = s.name;
+            };
+            if(i === 0) { btn.classList.add('active'); document.getElementById('code-editor').value = s.code; }
+            tabCont.appendChild(btn);
+        });
+
+        drills.forEach(d => {
+            drillGrid.innerHTML += `
+                <div class="glass-panel p-5 rounded-lg border border-zinc-700">
+                    <h4 class="font-bold text-white mb-2 text-sm">${d.id}. ${d.title}</h4>
+                    <p class="text-xs text-zinc-400 mb-3">${d.desc}</p>
+                    <button onclick="toggleSol('sol-drill-${d.id}')" class="text-xs text-green-400 font-bold hover:underline mb-2 block">Show Solution</button>
+                    <div id="sol-drill-${d.id}" class="hidden mt-2 solution-box">${d.sol}</div>
+                </div>`;
+        });
+
+        assignments.forEach((a, i) => {
+            assignCont.innerHTML += `
+                <div class="glass-panel p-6 rounded-xl border-l-4 border-blue-500">
+                    <h3 class="text-lg font-bold text-white mb-2">${i+1}. ${a.title}</h3>
+                    <p class="text-sm text-zinc-400 mb-4">${a.task}</p>
+                    <button onclick="toggleSol('sol-assign-${i}')" class="text-xs text-blue-400 font-bold hover:underline mb-2 block">Show Solution</button>
+                    <div id="sol-assign-${i}" class="hidden mt-2 solution-box">${a.sol}</div>
+                </div>`;
+        });
+
+        function toggleSol(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+        let pyodideInstance = null;
+        async function init() {
+            pyodideInstance = await loadPyodide({ stdout: (msg) => {
+                const line = document.createElement('div');
+                line.textContent = `>>> ${msg}`;
+                document.getElementById('console-output').appendChild(line);
+            }});
+        }
+        init();
+
+        async function runCode() {
+            document.getElementById('console-output').innerHTML = '';
+            try { await pyodideInstance.runPythonAsync(document.getElementById('code-editor').value); }
+            catch (e) { 
+                const err = document.createElement('div');
+                err.className = "text-red-400";
+                err.textContent = e;
+                document.getElementById('console-output').appendChild(err);
+            }
+        }
+    </script>
+</body>
+</html>

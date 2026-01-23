@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Fundamentals Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --card-bg: rgba(24, 24, 27, 0.9);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: rgba(82, 82, 91, 0.4);
+            --nav-bg: rgba(9, 9, 11, 0.8);
+        }
+
+        body.light-mode {
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 1);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: rgba(203, 213, 225, 0.8);
+            --nav-bg: rgba(248, 250, 252, 0.9);
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+        
+        .quiz-card-container {
+            perspective: 1200px;
+            height: 480px;
+        }
+
+        .quiz-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .quiz-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2.25rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, var(--card-bg), var(--bg-color));
+            border-color: rgba(249, 115, 22, 0.5);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .option-item {
+            background: rgba(161, 161, 170, 0.08);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .light-mode .option-item {
+            background: rgba(241, 245, 249, 1);
+        }
+
+        .short-answer-container {
+            height: 320px;
+        }
+
+        .nav-glass {
+            background: var(--nav-bg);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        u {
+            text-decoration-color: #f97316;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="p-5 nav-glass sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="#" onclick="window.location.reload()" class="hover:text-orange-500 transition-colors text-xl"><i class="fas fa-network-wired"></i></a>
+                <h2 class="font-extrabold text-xl tracking-tight uppercase">Networking <span class="text-orange-500 text-2xl">NC II</span></h2>
+            </div>
+            <div class="flex items-center gap-6">
+                <button id="theme-toggle" class="w-11 h-11 rounded-xl flex items-center justify-center bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-white transition-all">
+                    <i class="fas fa-moon text-lg" id="theme-icon"></i>
+                </button>
+                <button onclick="window.location.reload()" class="text-sm font-bold text-zinc-500 hover:text-orange-500 flex items-center gap-2 uppercase tracking-widest transition-colors">
+                    <i class="fas fa-sync-alt"></i> Reshuffle
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-16 px-6">
+        <header class="mb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">CSS 3 Assessment</h1>
+            <p class="text-xl text-zinc-500 font-medium">Client-Server Topologies & OSI Model Services</p>
+            <p class="text-sm text-orange-500 mt-2 font-bold uppercase tracking-widest">(Randomized Pool: 10 T/F, 20 M.C.)</p>
+        </header>
+
+        <!-- Part I -->
+        <div class="mb-10 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center font-black text-xl text-white shadow-xl shadow-blue-600/20">I</span>
+            <div>
+                <h2 class="text-2xl font-extrabold">True or False</h2>
+                <p class="text-sm text-zinc-500">Correct the underlined term if false, or click for the answer if true.</p>
+            </div>
+        </div>
+        <div id="tf-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24"></div>
+
+        <!-- Part II -->
+        <div class="mb-10 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-xl bg-orange-500 flex items-center justify-center font-black text-xl text-black shadow-xl shadow-orange-500/20">II</span>
+            <div>
+                <h2 class="text-2xl font-extrabold">Multiple Choice</h2>
+                <p class="text-sm text-zinc-500">Identify the correct networking concept based on CSS3 standards.</p>
+            </div>
+        </div>
+        <div id="mc-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+    </main>
+
+    <script>
+        // TOTAL POOL: 20 Questions
+        const tfQuestions = [
+            { q: "A <u>Server</u> is any device or software that requests specific services from another system.", ans: "Client", explain: "The client is the requestor; the server is the provider." },
+            { q: "<u>Remote access</u> enables a user to log in to a system as an authorized user without being physically present at the keyboard.", ans: "TRUE", explain: "Standard definition of remote access services." },
+            { q: "The <u>Domain Controller</u> is the most critical component in a Windows-based network for managing and authenticating users.", ans: "TRUE", explain: "DC manages security policies and user credentials." },
+            { q: "<u>Database Services</u> enable the hosting of websites and web-based applications over the internet.", ans: "Web Services", explain: "Web services host sites; Database services handle query processing." },
+            { q: "The <u>Physical Layer</u> is typically the first layer to start with when troubleshooting problems in the OSI model.", ans: "TRUE", explain: "Check connectivity (plugs/cables) before logical layers." },
+            { q: "<u>Encryption</u> is the modern term for syntax processing, which occurs at the Presentation Layer.", ans: "TRUE", explain: "Layer 6 handles translation, compression, and encryption." },
+            { q: "The <u>Network Layer</u> is responsible for physical addressing through MAC addresses.", ans: "Data Link Layer", explain: "Layer 2 uses MAC; Layer 3 (Network) uses IP addresses." },
+            { q: "<u>Single Sign-On (SSO)</u> allows a user to log in once and gain access to multiple resources across the network.", ans: "TRUE", explain: "Improves efficiency by centralizing authentication." },
+            { q: "A <u>Proxy Server</u> acts as a gateway between a user’s device and the internet.", ans: "TRUE", explain: "It intercepts requests to provide security or caching." },
+            { q: "The <u>Application Layer</u> is the layer that interfaces directly with end-user applications.", ans: "TRUE", explain: "Layer 7 provides services for software like browsers." },
+            { q: "A <u>Workstation</u> is a high-powered computer that provides resources to other computers.", ans: "Server", explain: "Servers provide resources; Workstations (clients) consume them." },
+            { q: "<u>Network Printer Services</u> provide centralized print management for shared printers on a network.", ans: "TRUE", explain: "Allows multiple users to access and print to shared devices." },
+            { q: "The <u>Session Layer</u> handles the transmission of raw bitstreams over a physical medium.", ans: "Physical Layer", explain: "Bitstream transmission is the job of the Physical Layer (Layer 1)." },
+            { q: "<u>File Services</u> allow users to share files and folders across a network.", ans: "TRUE", explain: "Core service for centralized data storage and sharing." },
+            { q: "In a <u>Single Client, Single Server</u> topology, multiple clients connect to one central server.", ans: "Multiple Client, Single Server", explain: "Single/Single is a one-to-one dedicated connection." },
+            { q: "The <u>Transport Layer</u> coordinates how much data is sent and how fast (flow control).", ans: "TRUE", explain: "Layer 4 handles flow control and error checking." },
+            { q: "<u>Cloud Printing Services</u> require the user to be physically connected via USB to the printer.", ans: "FALSE / Remote", explain: "Cloud printing allows printing from anywhere via the internet." },
+            { q: "<u>VNC (Virtual Network Computing)</u> is a protocol used for graphical remote desktop access.", ans: "TRUE", explain: "VNC allows you to see and control the GUI of a remote machine." },
+            { q: "The <u>Data Link Layer</u> is responsible for logical addressing like IP addresses.", ans: "Network Layer", explain: "Network Layer (L3) handles IP; Data Link (L2) handles MAC." },
+            { q: "A <u>Database Management System (DBMS)</u> is software that interacts with end users and the database itself.", ans: "TRUE", explain: "DBMS manages data storage, retrieval, and updates." }
+        ];
+
+        // TOTAL POOL: 40 Questions
+        const mcQuestions = [
+            { q: "Which network service verifies the identity of users and computers?", options: ["Web Services", "Domain Controller", "Proxy Server", "File Services"], ans: "Domain Controller" },
+            { q: "In Client/Server architecture, who manages the user interface?", options: ["Server", "Network Medium", "Client", "Database"], ans: "Client" },
+            { q: "Which OSI layer translates data between application and network formats?", options: ["Session Layer", "Transport Layer", "Presentation Layer", "Data Link Layer"], ans: "Presentation Layer" },
+            { q: "Which protocol is used for secure command-line remote access?", options: ["HTTP", "VNC", "RDP", "SSH"], ans: "SSH" },
+            { q: "Which topology connects multiple clients to one central server?", options: ["Single-Single", "Multiple-Single", "Multiple-Multiple", "Single-Multiple"], ans: "Multiple-Single" },
+            { q: "Which service provides databases on a subscription basis?", options: ["Web Services", "Proxy Services", "DBaaS", "Remote Access"], ans: "DBaaS" },
+            { q: "Which OSI layer manages routing using IP addresses?", options: ["Data Link", "Network", "Transport", "Physical"], ans: "Network" },
+            { q: "What is a major advantage of the Client/Server model?", options: ["High cost", "Complexity", "Centralized management", "Limited access"], ans: "Centralized management" },
+            { q: "Which simple protocol is common in web and mobile apps?", options: ["SOAP", "REST", "VNC", "SSH"], ans: "REST" },
+            { q: "The Data Link Layer sublayers are MAC and ____.", options: ["Physical Link", "LLC", "Session Control", "Network Interface"], ans: "LLC" },
+            { q: "Which service acts as a middle-ground for internet requests?", options: ["Domain Controller", "Web Server", "Proxy Server", "Database Server"], ans: "Proxy Server" },
+            { q: "Which OSI layer controls connections (dialogues) between apps?", options: ["Presentation", "Session", "Transport", "Network"], ans: "Session" },
+            { q: "Which of these is a remote access software?", options: ["MongoDB", "Team Viewer", "Oracle", "Apache"], ans: "Team Viewer" },
+            { q: "Why use 'Replication' in a Domain Controller?", options: ["To filter web", "To ensure consistency/backup", "To translate data", "To manage printers"], ans: "To ensure consistency/backup" },
+            { q: "Which database service scales capacity automatically?", options: ["Relational", "NoSQL", "Serverless", "Local"], ans: "Serverless" },
+            { q: "Which OSI layer handles raw bitstreams?", options: ["Data Link", "Network", "Physical", "Transport"], ans: "Physical" },
+            { q: "What is a 'Service Consumer' in Web Services?", options: ["The Host", "The Hardware", "The Client App", "The Protocol"], ans: "The Client App" },
+            { q: "Which layer coordinates flow control (how fast data is sent)?", options: ["Transport", "Application", "Physical", "Session"], ans: "Transport" },
+            { q: "Which service simplifies driver and printer management?", options: ["File Services", "Printer Services", "Web Services", "Database Services"], ans: "Printer Services" },
+            { q: "Which layer is also known as the 'Syntax Layer'?", options: ["Application", "Presentation", "Session", "Network"], ans: "Presentation" },
+            { q: "Which client function ensures input syntax is correct?", options: ["Managing UI", "Checking Syntax", "Maintaining Catalog", "Authorization"], ans: "Checking Syntax" },
+            { q: "A powerful system providing requested services is a ____.", options: ["Client", "Medium", "Server", "Workstation"], ans: "Server" },
+            { q: "What is the medium connecting a client and server?", options: ["The Database", "The Network", "The CPU", "The RAM"], ans: "The Network" },
+            { q: "Which server function ensures integrity constraints are met?", options: ["Managing UI", "Ensures Integrity", "Checking Syntax", "Syntax Processing"], ans: "Ensures Integrity" },
+            { q: "A 'Peer-to-Peer' network differs from Client/Server because:", options: ["It has a central boss", "Devices are equals", "It is faster", "It uses no cables"], ans: "Devices are equals" },
+            { q: "Remote Desktop Protocol (RDP) is primarily used for:", options: ["File transfer only", "Windows GUI access", "Database queries", "Web hosting"], ans: "Windows GUI access" },
+            { q: "Which service allows a user to access files as if they were local?", options: ["File Services", "Proxy Services", "Web Services", "Printer Services"], ans: "File Services" },
+            { q: "What does 'NOS' stand for?", options: ["Network Office System", "Network Operating System", "New Online Service", "Network Open Source"], ans: "Network Operating System" },
+            { q: "Which OSI layer provides the actual interface to the user?", options: ["Transport", "Application", "Session", "Presentation"], ans: "Application" },
+            { q: "MAC addresses operate at which OSI layer?", options: ["Network", "Data Link", "Physical", "Session"], ans: "Data Link" },
+            { q: "Which service hosts 'Web APIs' for app communication?", options: ["Database Services", "Web Services", "Remote Services", "Print Services"], ans: "Web Services" },
+            { q: "In Troubleshooting, which layer should you usually check FIRST?", options: ["Application", "Network", "Physical", "Transport"], ans: "Physical" },
+            { q: "What type of printer service is used for USB-connected printers?", options: ["Network Printer", "Local Printer", "Cloud Printer", "Virtual Printer"], ans: "Local Printer" },
+            { q: "Which layer is responsible for segmenting data into smaller units?", options: ["Network", "Data Link", "Transport", "Session"], ans: "Transport" },
+            { q: "The 'Logical Address' usually refers to which of the following?", options: ["MAC Address", "IP Address", "Home Address", "Hardware ID"], ans: "IP Address" },
+            { q: "Which server type manages user permissions and logins centrally?", options: ["File Server", "Proxy Server", "Domain Controller", "Print Server"], ans: "Domain Controller" },
+            { q: "A 'Zero Client' or 'Thin Client' relies heavily on:", options: ["Its own powerful CPU", "The Server", "The Local Hard Drive", "The Printer"], ans: "The Server" },
+            { q: "Which protocol is used for unencrypted web traffic?", options: ["HTTPS", "SSH", "HTTP", "RDP"], ans: "HTTP" },
+            { q: "Which OSI layer ensures that a reliable link exists over physical media?", options: ["Application", "Network", "Data Link", "Session"], ans: "Data Link" },
+            { q: "What is the primary benefit of SSO (Single Sign-On)?", options: ["Better Graphics", "Fewer Logins", "Higher Internet Speed", "Cheaper Hardware"], ans: "Fewer Logins" }
+        ];
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        function updateThemeUI() {
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            updateThemeUI();
+        });
+
+        window.onload = () => {
+            // LIMIT LOGIC: Shuffle full pool, then take the specified amount
+            const selectedTF = shuffle([...tfQuestions]).slice(0, 10);
+            const selectedMC = shuffle([...mcQuestions]).slice(0, 20);
+
+            const tfGrid = document.getElementById('tf-grid');
+            selectedTF.forEach((item, i) => {
+                const card = document.createElement('div');
+                card.className = "quiz-card-container short-answer-container";
+                card.innerHTML = `
+                    <div class="quiz-card" onclick="this.classList.toggle('is-flipped')">
+                        <div class="card-front flex flex-col items-center justify-center text-center">
+                            <div class="text-[13px] font-black text-blue-500 mb-4 uppercase tracking-[0.25em]">Question ${i + 1}</div>
+                            <p class="question-text">${item.q}</p>
+                            <div class="mt-8 flex justify-center">
+                                <span class="text-[11px] font-bold text-zinc-400 bg-zinc-500/5 px-4 py-2 rounded-lg border border-zinc-500/20 uppercase tracking-widest">Flip for answer</span>
+                            </div>
+                        </div>
+                        <div class="card-back border-blue-500/40">
+                            <div class="text-xs font-bold text-blue-500 mb-3 uppercase tracking-widest">Correct Answer</div>
+                            <div class="text-3xl font-black text-blue-400 mb-4">${item.ans}</div>
+                            <p class="text-sm font-medium text-zinc-400 px-6 italic leading-relaxed">${item.explain}</p>
+                        </div>
+                    </div>
+                `;
+                tfGrid.appendChild(card);
+            });
+
+            const mcGrid = document.getElementById('mc-grid');
+            selectedMC.forEach((item, i) => {
+                const localOptions = shuffle([...item.options]);
+                const correctLetterIdx = localOptions.indexOf(item.ans);
+                const correctLetter = String.fromCharCode(65 + correctLetterIdx);
+
+                const container = document.createElement('div');
+                container.className = "quiz-card-container";
+                container.innerHTML = `
+                    <div class="quiz-card" onclick="this.classList.toggle('is-flipped')">
+                        <div class="card-front">
+                            <div class="text-[13px] font-black text-orange-500 mb-4 uppercase tracking-[0.25em]">Question ${i + 1}</div>
+                            <h3 class="question-text mb-8">${item.q}</h3>
+                            <div class="space-y-4">
+                                ${localOptions.map((opt, idx) => `
+                                    <div class="option-item p-4 rounded-xl flex items-center gap-5">
+                                        <span class="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg bg-orange-500/10 text-orange-500 text-xs font-black border border-orange-500/20">${String.fromCharCode(65+idx)}</span>
+                                        ${opt}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="mt-auto pt-6 flex justify-center">
+                                <span class="text-[11px] font-bold text-zinc-400 bg-zinc-500/5 px-4 py-2 rounded-lg border border-zinc-500/20 uppercase tracking-widest">Tap to reveal Answer</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="text-orange-500 font-bold mb-3 text-sm uppercase tracking-widest">Correct Answer</div>
+                            <div class="text-7xl font-black mb-6">${correctLetter}</div>
+                            <div class="text-xl font-bold bg-orange-500/10 text-orange-500 px-10 py-4 rounded-2xl border-2 border-orange-500/30 shadow-lg shadow-orange-500/10">${item.ans}</div>
+                        </div>
+                    </div>
+                `;
+                mcGrid.appendChild(container);
+            });
+        };
+    </script>
+</body>
+</html>
